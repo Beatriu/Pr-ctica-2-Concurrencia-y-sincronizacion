@@ -14,6 +14,7 @@ int main(int argc, char **argv)
     int NIteraciones=DN_ITERACIONES, NThreads=1;
     int par;
     TAnt MejorHormiga;
+    struct timespec inicio, fin;
 
     // Procesar argumentos
     if (argc > 11) {
@@ -70,7 +71,8 @@ int main(int argc, char **argv)
         exit(5);
     }
 
-    double inicio = clock();
+    //double inicio = clock();
+    clock_gettime(CLOCK_MONOTONIC, &inicio);
 
     MejorHormiga.Longitud = 1e30;
 
@@ -83,7 +85,7 @@ int main(int argc, char **argv)
             // Inicializar Hormigas
             memset(&(Hormigas[k]),0,sizeof(TAnt));
 
-            // Se genear la solución de la hormiga
+            // Se genera la solución de la hormiga
             CrearSolucion(&(Hormigas[k]));
 
             // Se actualiza la mejor solución.
@@ -108,8 +110,11 @@ int main(int argc, char **argv)
     }
 
     // Mostramos mejor solución por pantalla.
-    double t = (double)(clock() - inicio) / CLOCKS_PER_SEC;
-    printf("\n[TSP] Tiempo requerido solventar TSP con %d ciudades: %05.6f secs con %d hormigas, %d Threads y %d iteraciones.\n", NCiudades, t, NHormigas, NThreads, Iteracion-1);
+    //double t = (double)(clock() - inicio) / CLOCKS_PER_SEC;
+    clock_gettime(CLOCK_MONOTONIC, &fin);
+    double tiempo_total = (fin.tv_sec - inicio.tv_sec) +
+                          (fin.tv_nsec - inicio.tv_nsec) / 1e9;
+    printf("\n[TSP] Tiempo requerido solventar TSP con %d ciudades: %05.6f secs con %d hormigas, %d Threads y %d iteraciones.\n", NCiudades, tiempo_total, NHormigas, NThreads, Iteracion-1);
     printf("      Mejor solución encontrada con longitud %.1f:",MejorHormiga.Longitud);
     MostrarHormiga(&MejorHormiga);
     printf("\n");
@@ -122,7 +127,7 @@ int main(int argc, char **argv)
             fprintf(stderr, "Error abrir fichero solución %s.\n",SolucionFileName);
             return 2;
         }
-        fprintf(f,"\n[TSP] Tiempo requerido solventar TSP con %d ciudades: %05.6f secs con %d hormigas, %d Threads y %d iteraciones.\n", NCiudades, t, NHormigas, NThreads, Iteracion-1);
+        fprintf(f,"\n[TSP] Tiempo requerido solventar TSP con %d ciudades: %05.6f secs con %d hormigas, %d Threads y %d iteraciones.\n", NCiudades, tiempo_total, NHormigas, NThreads, Iteracion-1);
         fprintf(f,"      Mejor solución encontrada con longitud %.1f:",MejorHormiga.Longitud);
         MostrarHormigaFichero(&MejorHormiga, f);
     }

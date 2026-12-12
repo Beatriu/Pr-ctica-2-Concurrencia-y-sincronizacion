@@ -24,9 +24,8 @@ void CrearSolucion(PtrAnt ant)
     for(int i=0; i < NCiudades; i++)
         ant->Visitado[i] = 0;
 
-    if (0 && Iteracion == 88 && (ant-Hormigas)==2)
-        printf("Error  ");
-    int start = rand() % NCiudades;
+    //int start = rand() % NCiudades;
+    int start = 0;
 
     ant->Camino[0] = start;
     ant->Visitado[start] = 1;
